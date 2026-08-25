@@ -13,12 +13,14 @@
             background-color: #000;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             user-select: none;
+            touch-action: none;
         }
 
         #canvas-container {
             width: 100vw;
             height: 100vh;
             display: block;
+            touch-action: none;
         }
 
         /* UI Overlays */
@@ -41,17 +43,21 @@
         #instructions {
             text-align: center;
             background: rgba(0, 0, 0, 0.7);
-            padding: 40px;
+            padding: 24px 30px;
             border-radius: 12px;
             border: 1px solid rgba(255,255,255,0.2);
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             backdrop-filter: blur(5px);
             cursor: pointer;
+            max-width: 90vw;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-sizing: border-box;
         }
 
         #instructions h1 {
             margin-top: 0;
-            font-size: 48px;
+            font-size: clamp(28px, 6vw, 48px);
             text-transform: uppercase;
             letter-spacing: 2px;
             background: linear-gradient(45deg, #4ade80, #3b82f6);
@@ -60,9 +66,9 @@
         }
 
         #instructions p {
-            font-size: 18px;
-            line-height: 1.6;
-            margin-bottom: 10px;
+            font-size: clamp(14px, 3.5vw, 18px);
+            line-height: 1.5;
+            margin-bottom: 8px;
             color: #d1d5db;
         }
 
@@ -203,15 +209,16 @@
         /* Health and Water UI */
         #ui-container {
             position: absolute;
-            bottom: 60px;
+            bottom: 20px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             z-index: 15;
             pointer-events: none;
+            max-width: 95vw;
         }
 
         #health-and-oxygen {
@@ -225,7 +232,7 @@
         #health-bar {
             display: flex;
             background-color: #991b1b;
-            padding: 4px;
+            padding: 3px;
             gap: 2px;
             border-radius: 2px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.5);
@@ -233,8 +240,8 @@
         }
 
         .health-section {
-            width: 28px;
-            height: 20px;
+            width: clamp(18px, 4vw, 28px);
+            height: clamp(14px, 3vw, 20px);
             background-color: #ef4444;
             display: flex;
             align-items: center;
@@ -242,8 +249,8 @@
         }
 
         .health-inner {
-            width: 14px;
-            height: 6px;
+            width: clamp(8px, 2vw, 14px);
+            height: clamp(4px, 1vw, 6px);
             background-color: #fbcfe8;
         }
 
@@ -256,8 +263,9 @@
         }
 
         #oxygen-bar-container {
-            width: 256px;
-            height: 12px;
+            width: 100%;
+            max-width: 256px;
+            height: 10px;
             background-color: rgba(0, 0, 0, 0.6);
             border: 2px solid #fff;
             border-radius: 6px;
@@ -277,43 +285,46 @@
         #hotbar {
             display: flex;
             background-color: #556b78;
-            padding: 4px;
-            gap: 4px;
-            border-radius: 2px;
+            padding: 3px;
+            gap: 3px;
+            border-radius: 4px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.5);
             border: 2px solid #556b78;
+            max-width: 95vw;
+            overflow-x: auto;
         }
 
         .hotbar-slot {
-            width: 40px;
-            height: 40px;
+            width: clamp(28px, 8vw, 40px);
+            height: clamp(28px, 8vw, 40px);
             background-color: #ffffff;
-            border: 4px solid #8499a6;
+            border: 3px solid #8499a6;
             box-sizing: border-box;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
+            flex-shrink: 0;
         }
 
         .hotbar-slot.active {
             border-color: #ffffff;
-            box-shadow: 0 0 0 4px #e5e7eb, inset 0 0 10px rgba(0,0,0,0.2);
+            box-shadow: 0 0 0 3px #e5e7eb, inset 0 0 10px rgba(0,0,0,0.2);
         }
         
         .hotbar-slot::before {
              content: attr(data-slot);
              position: absolute;
-             top: 2px;
-             left: 4px;
-             font-size: 10px;
+             top: 1px;
+             left: 2px;
+             font-size: clamp(8px, 2vw, 10px);
              color: #556b78;
              font-weight: bold;
         }
         
         .item-icon {
-            width: 24px;
-            height: 24px;
+            width: clamp(16px, 5vw, 24px);
+            height: clamp(16px, 5vw, 24px);
             box-shadow: inset -2px -2px 0px rgba(0,0,0,0.3), inset 2px 2px 0px rgba(255,255,255,0.3);
             margin: auto;
         }
@@ -325,9 +336,9 @@
 
         .item-count {
             position: absolute;
-            bottom: 2px;
-            right: 4px;
-            font-size: 14px;
+            bottom: 1px;
+            right: 2px;
+            font-size: clamp(10px, 2.5vw, 14px);
             color: white;
             font-weight: bold;
             text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
@@ -340,6 +351,77 @@
             pointer-events: none;
             display: none;
             z-index: 2;
+        }
+
+        /* On-Screen Touch Controls */
+        #touch-controls {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 12;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .touch-btn {
+            pointer-events: auto;
+            background: rgba(255, 255, 255, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .touch-btn:active {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        #touch-dpad {
+            position: absolute;
+            bottom: 80px;
+            left: 20px;
+            width: 120px;
+            height: 120px;
+            pointer-events: auto;
+        }
+
+        #touch-dpad .touch-btn {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        #btn-up { top: 0; left: 40px; }
+        #btn-down { bottom: 0; left: 40px; }
+        #btn-left { top: 40px; left: 0; }
+        #btn-right { top: 40px; right: 0; }
+
+        #touch-actions {
+            position: absolute;
+            bottom: 80px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: auto;
+        }
+
+        .action-btn {
+            width: 52px;
+            height: 52px;
+            font-size: 11px;
+            text-transform: uppercase;
+            border-radius: 50%;
         }
     </style>
     <script type="importmap">
@@ -364,6 +446,21 @@
         <div id="hotbar"></div>
     </div>
 
+    <!-- Mobile Touch Controls -->
+    <div id="touch-controls">
+        <div id="touch-dpad">
+            <div class="touch-btn" id="btn-up">▲</div>
+            <div class="touch-btn" id="btn-down">▼</div>
+            <div class="touch-btn" id="btn-left">◄</div>
+            <div class="touch-btn" id="btn-right">►</div>
+        </div>
+        <div id="touch-actions">
+            <div class="touch-btn action-btn" id="btn-jump">JUMP</div>
+            <div class="touch-btn action-btn" id="btn-mine">MINE</div>
+            <div class="touch-btn action-btn" id="btn-place">PLACE</div>
+        </div>
+    </div>
+
     <div id="loading">Generating Huge World (This may take a moment)...</div>
     <div id="time-display">Time: 12:00</div>
     <div id="fps-display">FPS: 0</div>
@@ -373,10 +470,9 @@
     <div id="blocker">
         <div id="instructions">
             <h1>Voxel Explorer</h1>
-            <p>Click to lock mouse and play.</p>
-            <p>Movement: <span class="key">W</span> <span class="key">A</span> <span class="key">S</span> <span class="key">D</span></p>
-            <p>Jump: <span class="key">SPACE</span></p>
-            <p>Look: <span class="key">MOUSE</span></p>
+            <p>Click to start and lock controls.</p>
+            <p>Movement: <span class="key">W</span> <span class="key">A</span> <span class="key">S</span> <span class="key">D</span> (or Touch D-Pad)</p>
+            <p>Jump: <span class="key">SPACE</span> | Look: <span class="key">MOUSE / SWIPE</span></p>
             <button class="play-btn">PLAY</button>
         </div>
     </div>
@@ -386,12 +482,19 @@
     <script type="module">
         import * as THREE from 'three';
         import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
-        import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js';
         import { Sky } from 'three/addons/objects/Sky.js';
+        import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js';
 
         let camera, scene, renderer, controls;
         let sky, sun;
         let highlightBox;
+        let blockGeo, waterGeos, materials;
+
+        const noise = new ImprovedNoise();
+        const seed = Math.random() * 10000;
+        const elevationCache = new Map();
+        const chunkQueue = [];
+        const buildQueueSet = new Set();
         
         let inventory = Array(10).fill(null).map(() => ({ type: null, count: 0 }));
         let itemDrops = [];
@@ -442,14 +545,21 @@
         const renderDistance = 3; 
         const activeChunks = new Map(); 
         const blockModifications = new Map(); 
-        const seed = Math.random() * 1000; 
-        let blockGeo; 
-        let waterGeos;
-        let materials;
-        const noise = new ImprovedNoise();
-
-        let hemiLight, dirLight, moonLight;
+        let dirLight, moonLight, hemiLight;
         let sunMesh, moonMesh;
+        let cloudsGroup, cloudMesh, cloudMaterials;
+        let cloudTime = 0;
+
+        const cDaySun = new THREE.Color(0xffffff);
+        const cSunsetSun = new THREE.Color(0xff6600); // Orange sunset/sunrise
+        
+        const cDayHemiSky = new THREE.Color(0xffffff);
+        const cSunsetHemiSky = new THREE.Color(0xffaacc);
+        const cNightHemiSky = new THREE.Color(0x0a0a1a);
+        
+        const cDayHemiGround = new THREE.Color(0x888888);
+        const cSunsetHemiGround = new THREE.Color(0x442222);
+        const cNightHemiGround = new THREE.Color(0x050505);
 
         const blocker = document.getElementById('blocker');
         const instructions = document.getElementById('instructions');
@@ -610,11 +720,12 @@
             const startX = 0;
             const startZ = 0;
             
-            let highestSolidY = 40; 
+            let highestSolidY = 100; 
             const px = Math.round(startX / blockSize);
             const pz = Math.round(startZ / blockSize);
 
-            for (let y = 40; y >= -40; y -= blockSize) {
+            // Start checking higher up to accommodate raised terrain
+            for (let y = 100; y >= -40; y -= blockSize) {
                 const py = Math.round(y / blockSize);
                 if (isSolid(px, py, pz)) {
                     highestSolidY = y;
@@ -643,11 +754,11 @@
             camera.position.set(0, 50, 0);
 
             renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.shadowMap.enabled = true;
-            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.shadowMap.type = THREE.PCFShadowMap;
+            renderer.toneMapping = THREE.LinearToneMapping;
             renderer.toneMappingExposure = 1.0; 
             document.getElementById('canvas-container').appendChild(renderer.domElement);
 
@@ -673,18 +784,18 @@
             
             const tex = createBlockTextures();
             materials = {
-                dirt: new THREE.MeshBasicMaterial({ map: tex.dirt }),
-                stone: new THREE.MeshBasicMaterial({ map: tex.stone }),
-                sand: new THREE.MeshBasicMaterial({ map: tex.sand }),
-                snow: new THREE.MeshBasicMaterial({ map: tex.snow }),
-                water: new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.7 }),
+                dirt: new THREE.MeshLambertMaterial({ map: tex.dirt }),
+                stone: new THREE.MeshLambertMaterial({ map: tex.stone }),
+                sand: new THREE.MeshLambertMaterial({ map: tex.sand }),
+                snow: new THREE.MeshLambertMaterial({ map: tex.snow }),
+                water: new THREE.MeshLambertMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.7 }),
                 grass: [
-                    new THREE.MeshBasicMaterial({ map: tex.grassSide }),
-                    new THREE.MeshBasicMaterial({ map: tex.grassSide }),
-                    new THREE.MeshBasicMaterial({ map: tex.grassTop }),
-                    new THREE.MeshBasicMaterial({ map: tex.dirt }),
-                    new THREE.MeshBasicMaterial({ map: tex.grassSide }),
-                    new THREE.MeshBasicMaterial({ map: tex.grassSide }),
+                    new THREE.MeshLambertMaterial({ map: tex.grassSide }),
+                    new THREE.MeshLambertMaterial({ map: tex.grassSide }),
+                    new THREE.MeshLambertMaterial({ map: tex.grassTop }),
+                    new THREE.MeshLambertMaterial({ map: tex.dirt }),
+                    new THREE.MeshLambertMaterial({ map: tex.grassSide }),
+                    new THREE.MeshLambertMaterial({ map: tex.grassSide }),
                 ]
             };
 
@@ -774,17 +885,138 @@
             document.addEventListener('keydown', onKeyDown);
             document.addEventListener('keyup', onKeyUp);
 
+            setupTouchControls();
+
             loadingUI.style.display = 'block';
             instructions.style.display = 'none';
             
             setTimeout(() => {
                 updateChunks(new THREE.Vector3(0,0,0));
+                while (chunkQueue.length > 0) {
+                    const item = chunkQueue.shift();
+                    buildQueueSet.delete(item.key);
+                    generateChunk(item.cx, item.cz, item.key);
+                }
                 respawn();
                 loadingUI.style.display = 'none';
                 instructions.style.display = 'block';
             }, 100);
 
             window.addEventListener('resize', onWindowResize);
+            window.addEventListener('orientationchange', onWindowResize);
+        }
+
+        function setupTouchControls() {
+            const touchControls = document.getElementById('touch-controls');
+            let touchHideTimeout = null;
+
+            const showTouchControls = () => {
+                if (!touchControls) return;
+                touchControls.style.display = 'block';
+                // Trigger reflow for smooth opacity animation
+                void touchControls.offsetWidth;
+                touchControls.style.opacity = '1';
+                
+                if (touchHideTimeout) clearTimeout(touchHideTimeout);
+                touchHideTimeout = setTimeout(() => {
+                    touchControls.style.opacity = '0';
+                    setTimeout(() => {
+                        if (touchControls.style.opacity === '0') {
+                            touchControls.style.display = 'none';
+                        }
+                    }, 300);
+                }, 3000); // Remains visible while active, fades 3 seconds after last touch
+            };
+
+            window.addEventListener('touchstart', showTouchControls, { passive: true });
+            window.addEventListener('touchmove', showTouchControls, { passive: true });
+
+            const bindBtn = (id, pressFn, releaseFn) => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
+                btn.addEventListener('touchstart', (e) => { e.preventDefault(); pressFn(); });
+                btn.addEventListener('touchend', (e) => { e.preventDefault(); releaseFn(); });
+                btn.addEventListener('touchcancel', (e) => { e.preventDefault(); releaseFn(); });
+            };
+
+            bindBtn('btn-up', () => moveForward = true, () => moveForward = false);
+            bindBtn('btn-down', () => moveBackward = true, () => moveBackward = false);
+            bindBtn('btn-left', () => moveLeft = true, () => moveLeft = false);
+            bindBtn('btn-right', () => moveRight = true, () => moveRight = false);
+
+            bindBtn('btn-jump', () => {
+                moveUp = true;
+                if (canJump) { velocity.y = jumpVelocity; canJump = false; }
+            }, () => moveUp = false);
+
+            bindBtn('btn-mine', () => {
+                isMining = true;
+                miningTimer = 0;
+            }, () => {
+                isMining = false;
+                miningTimer = 0;
+                document.getElementById('mining-progress-container').style.display = 'none';
+                currentMiningTarget = null;
+            });
+
+            bindBtn('btn-place', () => tryPlace(), () => {});
+
+            // Hotbar slot tap detection
+            const hotbarSlots = document.querySelectorAll('.hotbar-slot');
+            hotbarSlots.forEach((slot, idx) => {
+                slot.addEventListener('touchstart', (e) => {
+                    e.stopPropagation();
+                    activeSlot = idx;
+                    updateHotbarUI();
+                });
+            });
+
+            // Touch look controls (swipe on upper half / right half of screen)
+            let touchStartX = 0, touchStartY = 0;
+            let activeTouchId = null;
+
+            window.addEventListener('touchstart', (e) => {
+                for (let i = 0; i < e.changedTouches.length; i++) {
+                    const t = e.changedTouches[i];
+                    if (t.clientX > window.innerWidth * 0.3 && activeTouchId === null) {
+                        activeTouchId = t.identifier;
+                        touchStartX = t.clientX;
+                        touchStartY = t.clientY;
+                    }
+                }
+            });
+
+            window.addEventListener('touchmove', (e) => {
+                for (let i = 0; i < e.changedTouches.length; i++) {
+                    const t = e.changedTouches[i];
+                    if (t.identifier === activeTouchId && controls) {
+                        const movementX = t.clientX - touchStartX;
+                        const movementY = t.clientY - touchStartY;
+                        
+                        // Rotate camera object manually when pointer lock is not available
+                        const euler = new THREE.Euler(0, 0, 0, 'YXZ');
+                        euler.setFromQuaternion(camera.quaternion);
+                        euler.y -= movementX * 0.004;
+                        euler.x -= movementY * 0.004;
+                        euler.x = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, euler.x));
+                        camera.quaternion.setFromEuler(euler);
+
+                        touchStartX = t.clientX;
+                        touchStartY = t.clientY;
+                    }
+                }
+            });
+
+            const clearTouch = (e) => {
+                for (let i = 0; i < e.changedTouches.length; i++) {
+                    if (e.changedTouches[i].identifier === activeTouchId) {
+                        activeTouchId = null;
+                    }
+                }
+            };
+
+            window.addEventListener('touchend', clearTouch);
+            window.addEventListener('touchcancel', clearTouch);
         }
 
         function initSkyAndLights() {
@@ -795,10 +1027,10 @@
             sun = new THREE.Vector3();
 
             const skyUniforms = sky.material.uniforms;
-            skyUniforms['turbidity'].value = 10;
-            skyUniforms['rayleigh'].value = 3;
+            skyUniforms['turbidity'].value = 2;
+            skyUniforms['rayleigh'].value = 1.2;
             skyUniforms['mieCoefficient'].value = 0.005;
-            skyUniforms['mieDirectionalG'].value = 0.7;
+            skyUniforms['mieDirectionalG'].value = 0.8;
 
             const sunGeo = new THREE.SphereGeometry(40, 32, 32);
             const sunMat = new THREE.MeshBasicMaterial({ color: 0xffffee, fog: false });
@@ -810,11 +1042,11 @@
             moonMesh = new THREE.Mesh(moonGeo, moonMat);
             scene.add(moonMesh);
 
-            hemiLight = new THREE.HemisphereLight(0xffffff, 0xffffff, 0.7);
+            hemiLight = new THREE.HemisphereLight(0xffffff, 0x999999, 0.6); 
             hemiLight.position.set(0, 50, 0);
             scene.add(hemiLight);
 
-            dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+            dirLight = new THREE.DirectionalLight(0xffffff, 1.2); 
             dirLight.castShadow = true;
             dirLight.shadow.mapSize.width = 2048;
             dirLight.shadow.mapSize.height = 2048;
@@ -840,9 +1072,162 @@
             moonLight.shadow.bias = -0.0005;
             scene.add(moonLight);
             scene.add(moonLight.target);
+
+            createClouds();
+        }
+
+        function createClouds() {
+            cloudsGroup = new THREE.Group();
+            const cloudScale = 48; // Chunkier blocks
+            const cloudHeight = 12; // Thicker clouds, like MC
+            const gridWidth = 64; // Broader sky cover
+            const halfWidth = gridWidth / 2;
+
+            // Classic Minecraft cloud shading (Top bright, sides medium, bottom dark) with transparency
+            cloudMaterials = {
+                top: new THREE.MeshBasicMaterial({ color: 0xffffff, fog: true, transparent: true, opacity: 0.8 }),
+                side: new THREE.MeshBasicMaterial({ color: 0xdddddd, fog: true, transparent: true, opacity: 0.8 }),
+                bottom: new THREE.MeshBasicMaterial({ color: 0xaaaaaa, fog: true, transparent: true, opacity: 0.8 })
+            };
+
+            // 1. Generate 2D boolean grid for cloud presence with toroidal wrapping
+            const cloudGrid = [];
+            for (let x = 0; x < gridWidth; x++) {
+                cloudGrid[x] = [];
+                const angleX = (x / gridWidth) * Math.PI * 2;
+                const nx = Math.cos(angleX) * 1.5;
+                const ny = Math.sin(angleX) * 1.5;
+
+                for (let z = 0; z < gridWidth; z++) {
+                    const angleZ = (z / gridWidth) * Math.PI * 2;
+                    const nz = Math.cos(angleZ) * 1.5;
+                    const nw = Math.sin(angleZ) * 1.5;
+
+                    // Combine two noise octaves for chunky shapes
+                    const n1 = noise.noise(nx + seed, ny + nz, nw);
+                    const n2 = noise.noise(nx * 2 + seed, (ny + nz) * 2, nw * 2) * 0.5;
+                    const n = n1 + n2;
+                    
+                    cloudGrid[x][z] = (n > 0.15); // Adjust threshold for clumpiness
+                }
+            }
+
+            const facePositions = {
+                top: [], bottom: [], right: [], left: [], front: [], back: []
+            };
+
+            // 2. Cull internal faces between adjacent cloud blocks (merging contiguous regions)
+            for (let x = 0; x < gridWidth; x++) {
+                for (let z = 0; z < gridWidth; z++) {
+                    if (!cloudGrid[x][z]) continue;
+
+                    const posX = (x - halfWidth) * cloudScale;
+                    const posZ = (z - halfWidth) * cloudScale;
+
+                    const rightX = (x + 1) % gridWidth;
+                    const leftX = (x - 1 + gridWidth) % gridWidth;
+                    const frontZ = (z + 1) % gridWidth;
+                    const backZ = (z - 1 + gridWidth) % gridWidth;
+
+                    facePositions.top.push({ x: posX, z: posZ });
+                    facePositions.bottom.push({ x: posX, z: posZ });
+
+                    if (!cloudGrid[rightX][z]) facePositions.right.push({ x: posX, z: posZ });
+                    if (!cloudGrid[leftX][z]) facePositions.left.push({ x: posX, z: posZ });
+                    if (!cloudGrid[x][frontZ]) facePositions.front.push({ x: posX, z: posZ });
+                    if (!cloudGrid[x][backZ]) facePositions.back.push({ x: posX, z: posZ });
+                }
+            }
+
+            // 3. Define oriented plane geometries for outer cloud faces
+            const cloudGeos = {
+                top: new THREE.PlaneGeometry(cloudScale, cloudScale).rotateX(-Math.PI/2).translate(0, cloudHeight/2, 0),
+                bottom: new THREE.PlaneGeometry(cloudScale, cloudScale).rotateX(Math.PI/2).translate(0, -cloudHeight/2, 0),
+                right: new THREE.PlaneGeometry(cloudScale, cloudHeight).rotateY(Math.PI/2).translate(cloudScale/2, 0, 0),
+                left: new THREE.PlaneGeometry(cloudScale, cloudHeight).rotateY(-Math.PI/2).translate(-cloudScale/2, 0, 0),
+                front: new THREE.PlaneGeometry(cloudScale, cloudHeight).translate(0, 0, cloudScale/2),
+                back: new THREE.PlaneGeometry(cloudScale, cloudHeight).rotateY(Math.PI).translate(0, 0, -cloudScale/2)
+            };
+
+            const addFaceMesh = (positions, geo, mat) => {
+                if (positions.length === 0) return;
+                const mesh = new THREE.InstancedMesh(geo, mat, positions.length);
+                const dummy = new THREE.Object3D();
+                for (let i = 0; i < positions.length; i++) {
+                    dummy.position.set(positions[i].x, 0, positions[i].z);
+                    dummy.updateMatrix();
+                    mesh.setMatrixAt(i, dummy.matrix);
+                }
+                mesh.instanceMatrix.needsUpdate = true;
+                cloudsGroup.add(mesh);
+            };
+
+            // Apply different shading colors to different faces
+            addFaceMesh(facePositions.top, cloudGeos.top, cloudMaterials.top);
+            addFaceMesh(facePositions.bottom, cloudGeos.bottom, cloudMaterials.bottom);
+            addFaceMesh(facePositions.right, cloudGeos.right, cloudMaterials.side);
+            addFaceMesh(facePositions.left, cloudGeos.left, cloudMaterials.side);
+            addFaceMesh(facePositions.front, cloudGeos.front, cloudMaterials.side);
+            addFaceMesh(facePositions.back, cloudGeos.back, cloudMaterials.side);
+
+            cloudsGroup.position.y = 190;
+            scene.add(cloudsGroup);
+        }
+
+        function updateClouds(delta, playerPos, sunHeight) {
+            if (!cloudsGroup || !cloudMaterials) return;
+            
+            const cloudScale = 48;
+            const gridWidth = 64;
+            const totalWidth = gridWidth * cloudScale;
+            
+            cloudTime += delta * 6.0; // Slightly faster drift
+            
+            const scrollX = cloudTime % totalWidth;
+            const targetX = playerPos.x - scrollX;
+            
+            // Snap to world grid bounds so clouds don't slide with the player visually
+            // Because the cloud mesh is a seamless torus, jumping by exactly totalWidth is imperceptible!
+            const snapX = Math.floor((targetX + totalWidth / 2) / totalWidth) * totalWidth;
+            const snapZ = Math.floor((playerPos.z + totalWidth / 2) / totalWidth) * totalWidth;
+            
+            cloudsGroup.position.x = snapX + scrollX;
+            cloudsGroup.position.z = snapZ;
+
+            // Dynamic tinting for day, sunset, and night skies keeping classic shading
+            const dayTop = new THREE.Color(0xffffff);
+            const daySide = new THREE.Color(0xdddddd);
+            const dayBot = new THREE.Color(0xaaaaaa);
+            
+            const sunsetTop = new THREE.Color(0xffaa88);
+            const sunsetSide = new THREE.Color(0xcc8866);
+            const sunsetBot = new THREE.Color(0x995544);
+            
+            const nightTop = new THREE.Color(0x1a2238);
+            const nightSide = new THREE.Color(0x13182b);
+            const nightBot = new THREE.Color(0x0a0d17);
+
+            if (sunHeight > 0.2) {
+                let t = Math.min(1, (sunHeight - 0.2) * 2.0);
+                cloudMaterials.top.color.lerpColors(sunsetTop, dayTop, t);
+                cloudMaterials.side.color.lerpColors(sunsetSide, daySide, t);
+                cloudMaterials.bottom.color.lerpColors(sunsetBot, dayBot, t);
+            } else if (sunHeight > -0.1) {
+                let t = (sunHeight + 0.1) / 0.3;
+                cloudMaterials.top.color.lerpColors(nightTop, sunsetTop, t);
+                cloudMaterials.side.color.lerpColors(nightSide, sunsetSide, t);
+                cloudMaterials.bottom.color.lerpColors(nightBot, sunsetBot, t);
+            } else {
+                cloudMaterials.top.color.copy(nightTop);
+                cloudMaterials.side.color.copy(nightSide);
+                cloudMaterials.bottom.color.copy(nightBot);
+            }
         }
 
         function getElevation(wx, wz) {
+            const key = `${wx},${wz}`;
+            if (elevationCache.has(key)) return elevationCache.get(key);
+
             const scale = 150; 
             const nx = (wx / scale) + seed; 
             const nz = (wz / scale) + seed;
@@ -852,14 +1237,19 @@
                     0.25 * noise.noise(nx * 4, nz * 4, 0) +
                     0.13 * noise.noise(nx * 8, nz * 8, 0);
             
-            if (e < 0) e = e * 1.5; 
-            else e = Math.pow(e, 1.4) * 1.8; 
+            // Flatten out valleys and make softer rolling hills for more open land
+            if (e < 0) e = e * 0.4; 
+            else e = Math.pow(e, 1.2) * 1.5; 
             
-            let elevation = e * 25; 
-            elevation += 2; 
+            let elevation = e * 30; 
+            // Lift the base level up above the water line to drastically reduce oceans
+            elevation += 6; 
             
             let h = Math.floor(elevation) * blockSize;
             if (h < -40) h = -40;
+
+            if (elevationCache.size > 20000) elevationCache.clear();
+            elevationCache.set(key, h);
             return h;
         }
 
@@ -899,14 +1289,22 @@
                 return null;
             }
             
+            // Dynamic multi-frequency noise for organic, non-stiff snow lines
+            const n1 = noise.noise(bx * 0.035 + seed + 100, bz * 0.035 + seed + 100, 5.0) * 6;
+            const n2 = noise.noise(bx * 0.12 + seed + 200, bz * 0.12 + seed + 200, 15.0) * 2.5;
+            const snowline = 20 + n1 + n2;
+            const isSnowZone = h >= snowline;
+
             if (by === h) {
                 if (h <= waterLevelB) return 'sand';
+                if (isSnowZone) return 'snow';
                 if (h < 12) return 'grass';
-                if (h < 25) return 'stone';
-                return 'snow';
+                return 'stone';
             }
             if (by >= h - 3) {
                 if (h <= waterLevelB) return 'sand';
+                // Deeper snow caps on higher peaks
+                if (isSnowZone && h >= snowline + 3 && by >= h - 1) return 'snow';
                 if (h < 12) return 'dirt';
             }
             return 'stone';
@@ -925,11 +1323,16 @@
                     const key = `${cx},${cz}`;
                     keysToKeep.add(key);
                     
-                    if (!activeChunks.has(key)) {
-                        generateChunk(cx, cz, key);
+                    if (!activeChunks.has(key) && !buildQueueSet.has(key)) {
+                        buildQueueSet.add(key);
+                        const distSq = (cx - pcx) * (cx - pcx) + (cz - pcz) * (cz - pcz);
+                        chunkQueue.push({ cx, cz, key, distSq });
                     }
                 }
             }
+
+            // Prioritize building chunks closest to the player first
+            chunkQueue.sort((a, b) => a.distSq - b.distSq);
             
             for (const [key, chunk] of activeChunks.entries()) {
                 if (!keysToKeep.has(key)) {
@@ -938,6 +1341,19 @@
                         chunk.group.children.forEach(mesh => mesh.dispose());
                     }
                     activeChunks.delete(key);
+                }
+            }
+        }
+
+        function processChunkQueue() {
+            if (chunkQueue.length === 0) return;
+            const startTime = performance.now();
+            // Process chunk generation within a 4ms time budget per frame
+            while (chunkQueue.length > 0 && performance.now() - startTime < 4) {
+                const item = chunkQueue.shift();
+                buildQueueSet.delete(item.key);
+                if (!activeChunks.has(item.key)) {
+                    generateChunk(item.cx, item.cz, item.key);
                 }
             }
         }
@@ -959,56 +1375,117 @@
             const blocks = { grass: [], dirt: [], stone: [], sand: [], snow: [] };
             const waterFaces = { top: [], bottom: [], right: [], left: [], front: [], back: [] };
 
+            // Precompute 2D chunk heightmap to avoid repeated 3D noise calculations in block loop
+            const gridDim = chunkSize + 2;
+            const heightGrid = new Int32Array(gridDim * gridDim);
+            for (let x = -1; x <= chunkSize; x++) {
+                for (let z = -1; z <= chunkSize; z++) {
+                    const bx = startBlockX + x;
+                    const bz = startBlockZ + z;
+                    heightGrid[(x + 1) + (z + 1) * gridDim] = Math.round(getElevation(bx * blockSize, bz * blockSize) / blockSize);
+                }
+            }
+
+            const getLocalSolid = (bx, by, bz) => {
+                const modKey = `${bx},${by},${bz}`;
+                if (blockModifications.has(modKey)) {
+                    const type = blockModifications.get(modKey);
+                    return type !== 0 && type !== 'water';
+                }
+                const lx = bx - startBlockX + 1;
+                const lz = bz - startBlockZ + 1;
+                let h;
+                if (lx >= 0 && lx < gridDim && lz >= 0 && lz < gridDim) {
+                    h = heightGrid[lx + lz * gridDim];
+                } else {
+                    h = Math.round(getElevation(bx * blockSize, bz * blockSize) / blockSize);
+                }
+                return by <= h;
+            };
+
+            const getLocalWater = (bx, by, bz) => {
+                const modKey = `${bx},${by},${bz}`;
+                if (blockModifications.has(modKey)) {
+                    return blockModifications.get(modKey) === 'water';
+                }
+                const lx = bx - startBlockX + 1;
+                const lz = bz - startBlockZ + 1;
+                let h;
+                if (lx >= 0 && lx < gridDim && lz >= 0 && lz < gridDim) {
+                    h = heightGrid[lx + lz * gridDim];
+                } else {
+                    h = Math.round(getElevation(bx * blockSize, bz * blockSize) / blockSize);
+                }
+                return by > h && by <= 2;
+            };
+
+            // Find Y bounds for modifications in this chunk to ensure placed blocks render
+            let maxModY = -Infinity;
+            let minModY = Infinity;
+            for (const [modKey, type] of blockModifications.entries()) {
+                if (type === 0 || type === 'water') continue;
+                const parts = modKey.split(',');
+                const mx = parseInt(parts[0]);
+                const mz = parseInt(parts[2]);
+                const mcx = Math.floor(mx / chunkSize);
+                const mcz = Math.floor(mz / chunkSize);
+                if (mcx === cx && mcz === cz) {
+                    const my = parseInt(parts[1]);
+                    if (my > maxModY) maxModY = my;
+                    if (my < minModY) minModY = my;
+                }
+            }
+
             for (let x = 0; x < chunkSize; x++) {
                 for (let z = 0; z < chunkSize; z++) {
                     const bx = startBlockX + x;
                     const bz = startBlockZ + z;
                     
-                    const topY = Math.round(getElevation(bx * blockSize, bz * blockSize) / blockSize);
+                    const topY = heightGrid[(x + 1) + (z + 1) * gridDim];
                     const waterY = 2;
 
-                    for (let by = topY; by >= topY - 15; by--) {
-                        if (isSolid(bx, by, bz)) {
-                            if (!isSolid(bx+1, by, bz) || !isSolid(bx-1, by, bz) || 
-                                !isSolid(bx, by+1, bz) || !isSolid(bx, by-1, bz) || 
-                                !isSolid(bx, by, bz+1) || !isSolid(bx, by, bz-1)) {
+                    // Expand generation vertical bounds if this column might contain modified blocks
+                    let startY = topY;
+                    if (maxModY > startY) startY = maxModY;
+                    let endY = topY - 15;
+                    if (minModY < endY) endY = minModY;
+
+                    for (let by = startY; by >= endY; by--) {
+                        if (getLocalSolid(bx, by, bz)) {
+                            if (!getLocalSolid(bx+1, by, bz) || !getLocalSolid(bx-1, by, bz) || 
+                                !getLocalSolid(bx, by+1, bz) || !getLocalSolid(bx, by-1, bz) || 
+                                !getLocalSolid(bx, by, bz+1) || !getLocalSolid(bx, by, bz-1)) {
                                 
-                                let type = 'stone';
-                                if (by === topY) {
-                                    if (topY <= waterY) type = 'sand';
-                                    else if (topY < 12) type = 'grass';
-                                    else if (topY < 25) type = 'stone';
-                                    else type = 'snow';
-                                } else if (by >= topY - 3) {
-                                    if (topY <= waterY) type = 'sand';
-                                    else if (topY < 12) type = 'dirt';
+                                let type = getBlockType(bx, by, bz);
+                                if (type && blocks[type]) {
+                                    blocks[type].push({x: bx*blockSize, y: by*blockSize, z: bz*blockSize});
                                 }
-                                
-                                blocks[type].push({x: bx*blockSize, y: by*blockSize, z: bz*blockSize});
                             }
                         }
                     }
 
                     for (let by = topY + 1; by <= waterY; by++) {
-                        if (isWater(bx, by, bz)) {
+                        if (getLocalWater(bx, by, bz)) {
                             const wx = bx * blockSize, wy = by * blockSize, wz = bz * blockSize;
-                            if (!isWater(bx, by+1, bz)) waterFaces.top.push({x: wx, y: wy, z: wz});
-                            if (!isWater(bx, by-1, bz) && !isSolid(bx, by-1, bz)) waterFaces.bottom.push({x: wx, y: wy, z: wz});
-                            if (!isWater(bx+1, by, bz) && !isSolid(bx+1, by, bz)) waterFaces.right.push({x: wx, y: wy, z: wz});
-                            if (!isWater(bx-1, by, bz) && !isSolid(bx-1, by, bz)) waterFaces.left.push({x: wx, y: wy, z: wz});
-                            if (!isWater(bx, by, bz+1) && !isSolid(bx, by, bz+1)) waterFaces.front.push({x: wx, y: wy, z: wz});
-                            if (!isWater(bx, by, bz-1) && !isSolid(bx, by, bz-1)) waterFaces.back.push({x: wx, y: wy, z: wz});
+                            if (!getLocalWater(bx, by+1, bz)) waterFaces.top.push({x: wx, y: wy, z: wz});
+                            if (!getLocalWater(bx, by-1, bz) && !getLocalSolid(bx, by-1, bz)) waterFaces.bottom.push({x: wx, y: wy, z: wz});
+                            if (!getLocalWater(bx+1, by, bz) && !getLocalSolid(bx+1, by, bz)) waterFaces.right.push({x: wx, y: wy, z: wz});
+                            if (!getLocalWater(bx-1, by, bz) && !getLocalSolid(bx-1, by, bz)) waterFaces.left.push({x: wx, y: wy, z: wz});
+                            if (!getLocalWater(bx, by, bz+1) && !getLocalSolid(bx, by, bz+1)) waterFaces.front.push({x: wx, y: wy, z: wz});
+                            if (!getLocalWater(bx, by, bz-1) && !getLocalSolid(bx, by, bz-1)) waterFaces.back.push({x: wx, y: wy, z: wz});
                         }
                     }
                 }
             }
 
             const chunkGroup = new THREE.Group();
-            
-            const buildMesh = (positions, material, type) => {
+
+            const buildMesh = (positions, mat, type) => {
                 if (positions.length === 0) return;
-                const mesh = new THREE.InstancedMesh(blockGeo, material, positions.length);
+                const mesh = new THREE.InstancedMesh(blockGeo, mat, positions.length);
                 mesh.userData.blockType = type;
+                mesh.castShadow = true;
+                mesh.receiveShadow = true;
                 const dummy = new THREE.Object3D();
                 for (let i = 0; i < positions.length; i++) {
                     dummy.position.set(positions[i].x, positions[i].y, positions[i].z);
@@ -1022,6 +1499,7 @@
                 if (positions.length === 0) return;
                 const mesh = new THREE.InstancedMesh(geo, materials.water, positions.length);
                 mesh.userData.blockType = 'water';
+                mesh.receiveShadow = true;
                 const dummy = new THREE.Object3D();
                 for (let i = 0; i < positions.length; i++) {
                     dummy.position.set(positions[i].x, positions[i].y, positions[i].z);
@@ -1191,10 +1669,12 @@
 
         function spawnItemDrop(type, position) {
             let mat = materials[type];
-            let meshMat = Array.isArray(mat) ? new THREE.MeshBasicMaterial({map: mat[0].map}) : new THREE.MeshBasicMaterial({map: mat.map});
+            let meshMat = Array.isArray(mat) ? new THREE.MeshLambertMaterial({map: mat[0].map}) : new THREE.MeshLambertMaterial({map: mat.map});
             
             const drop = new THREE.Mesh(dropGeo, meshMat);
             drop.position.copy(position);
+            drop.castShadow = true;
+            drop.receiveShadow = true;
             scene.add(drop);
 
             const velocity = new THREE.Vector3(
@@ -1307,7 +1787,7 @@
             const dirt = createTex(ctx => {
                 for (let x = 0; x < 16; x++) {
                     for (let y = 0; y < 16; y++) {
-                        ctx.fillStyle = `rgb(${rand(100,120)}, ${rand(70,90)}, ${rand(40,60)})`;
+                        ctx.fillStyle = `rgb(${rand(120,140)}, ${rand(80,100)}, ${rand(40,60)})`; // Warmer dirt
                         ctx.fillRect(x, y, 1, 1);
                     }
                 }
@@ -1316,7 +1796,7 @@
             const grassTop = createTex(ctx => {
                 for (let x = 0; x < 16; x++) {
                     for (let y = 0; y < 16; y++) {
-                        ctx.fillStyle = `rgb(${rand(60,80)}, ${rand(160,200)}, ${rand(60,80)})`;
+                        ctx.fillStyle = `rgb(${rand(80,100)}, ${rand(170,200)}, ${rand(40,60)})`; // Yellower grass
                         ctx.fillRect(x, y, 1, 1);
                     }
                 }
@@ -1329,9 +1809,9 @@
                 for (let x = 0; x < 16; x++) {
                     for (let y = 0; y < 16; y++) {
                         if (y < fringe[x]) {
-                            ctx.fillStyle = `rgb(${rand(60,80)}, ${rand(160,200)}, ${rand(60,80)})`;
+                            ctx.fillStyle = `rgb(${rand(80,100)}, ${rand(170,200)}, ${rand(40,60)})`;
                         } else {
-                            ctx.fillStyle = `rgb(${rand(100,120)}, ${rand(70,90)}, ${rand(40,60)})`;
+                            ctx.fillStyle = `rgb(${rand(120,140)}, ${rand(80,100)}, ${rand(40,60)})`;
                         }
                         ctx.fillRect(x, y, 1, 1);
                     }
@@ -1342,7 +1822,7 @@
                 for (let x = 0; x < 16; x++) {
                     for (let y = 0; y < 16; y++) {
                         const c = rand(120, 160);
-                        ctx.fillStyle = `rgb(${c}, ${c}, ${c})`;
+                        ctx.fillStyle = `rgb(${c+10}, ${c+5}, ${c})`; // Slight brown/warm tint to stone
                         ctx.fillRect(x, y, 1, 1);
                     }
                 }
@@ -1371,9 +1851,12 @@
         }
 
         function onWindowResize() {
-            camera.aspect = window.innerWidth / window.innerHeight;
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            camera.aspect = width / height;
             camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         }
 
         function formatTime(decimalHours) {
@@ -1412,8 +1895,55 @@
                 moonLight.target.position.copy(playerPos);
             }
 
+            const sunHeight = Math.sin(elevation);
+            
+            if (sunHeight > 0.2) {
+                // Full Day
+                let t = Math.min(1, (sunHeight - 0.2) * 2.0);
+                dirLight.color.lerpColors(cSunsetSun, cDaySun, t);
+                dirLight.intensity = 1.0 + 0.4 * t;
+                
+                hemiLight.color.lerpColors(cSunsetHemiSky, cDayHemiSky, t);
+                hemiLight.groundColor.lerpColors(cSunsetHemiGround, cDayHemiGround, t);
+                hemiLight.intensity = 0.5 + 0.3 * t;
+            } else if (sunHeight > -0.1) {
+                // Sunset / Sunrise transition
+                let t = (sunHeight + 0.1) / 0.3;
+                dirLight.color.copy(cSunsetSun);
+                dirLight.intensity = 1.0 * t;
+                
+                hemiLight.color.lerpColors(cNightHemiSky, cSunsetHemiSky, t);
+                hemiLight.groundColor.lerpColors(cNightHemiGround, cSunsetHemiGround, t);
+                hemiLight.intensity = 0.2 + 0.3 * t;
+            } else {
+                // Night
+                dirLight.intensity = 0;
+                hemiLight.color.copy(cNightHemiSky);
+                hemiLight.groundColor.copy(cNightHemiGround);
+                hemiLight.intensity = 0.2;
+            }
+            
+            if (moonLight) {
+                if (sunHeight < -0.2) {
+                    let t = Math.min(1, (-sunHeight - 0.2) * 2.0);
+                    moonLight.intensity = 0.2 + 0.3 * t;
+                } else if (sunHeight < 0.1) {
+                    let t = (0.1 - sunHeight) / 0.3;
+                    moonLight.intensity = 0.5 * t; 
+                } else {
+                    moonLight.intensity = 0;
+                }
+            }
+
+            // Match fog to sky color for seamless horizon blending
+            scene.fog.color.copy(hemiLight.color);
+
             let timeOfDay = (timeOffset * 24 + 6) % 24; 
             timeDisplay.textContent = `Time: ${formatTime(timeOfDay)}`;
+
+            if (controls && controls.getObject()) {
+                updateClouds(delta, controls.getObject().position, sunHeight);
+            }
         }
 
         function animate() {
@@ -1505,6 +2035,7 @@
 
                 updateDrops(delta, playerPos);
                 updateChunks(playerPos);
+                processChunkQueue();
 
                 const feetBx = Math.round(playerPos.x / blockSize);
                 const feetBy = Math.round((playerPos.y - playerHeight) / blockSize);
